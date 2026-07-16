@@ -1,0 +1,75 @@
+import json
+
+
+def charger_taches():
+    global taches
+
+    try:
+        with open("taches.json", "r") as fichier:
+            taches = json.load(fichier)
+
+    except FileNotFoundError:
+        taches = {}
+
+
+def sauvegarder_taches():
+    with open("taches.json", "w") as fichier:
+        json.dump(taches, fichier)
+
+
+en_jeu = True
+
+def afficher_les_taches():
+    if len(taches) == 0:
+        print("Tu n'as aucune tache a faire")
+    
+    
+        i = 0
+        for tache in taches:
+            i += 1
+            print(f"{i} : {tache} - {taches.get(tache)}")
+
+        
+
+
+            
+
+def ajout_de_taches():
+    tache_a_ajouté= input ("Quel tache veux tu ajouter dans ta To-Do List : ")
+    taches[tache_a_ajouté] = "A faire"
+    sauvegarder_taches()
+
+    
+def supprimer_des_taches():
+    numero = int(input("Numéro de la tâche à supprimer : "))
+    
+    cle = list(taches.keys())[numero - 1]
+    del taches[cle]
+    sauvegarder_taches()
+def terminer_une_tache():
+    
+    
+    numero = int(input("Numéro de la tâche à terminer : "))
+    
+
+    cle = list(taches.keys())[numero - 1]
+    taches[cle] = "Fait"
+    sauvegarder_taches()
+charger_taches()
+while en_jeu:
+    
+    afficher_les_taches()
+
+    x = input("Veux tu ajouter des taches : 1 en supprimer : 2, en valider : 3 ou quitter : 4: ")
+
+    if x =="1":
+        ajout_de_taches()
+    elif x =="2":
+        supprimer_des_taches()
+    elif x=="3":
+        terminer_une_tache()
+    elif x=="4":
+        en_jeu=False
+    
+
+
